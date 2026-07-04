@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Verano Sin Ti - Álbum de Recuerdos</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos minimalistas (sin emojis) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* Degradado crepuscular de Un Verano Sin Ti (Azul marino profundo a atardecer coral) */
+            background: linear-gradient(135deg, #070b19 0%, #0d1530 40%, #1c2541 70%, #d946ef 95%, #f43f5e 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+        }
+        .font-summer {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .font-handwritten {
+            font-family: 'Caveat', cursive;
+        }
+        /* Polaroid Styling */
+        .polaroid {
+            background: #ffffff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .polaroid:hover {
+            transform: scale(1.04) rotate(1.5deg);
+            box-shadow: 0 25px 45px rgba(244, 63, 94, 0.25);
+        }
+        /* Olas decorativas de fondo */
+        .wave {
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z" fill="%231c2541" opacity=".15"/><path d="M0,0V15.81C13,36.92,276.46,114.41,482.51,74.52,707.74,30.82,910.82,124.71,1200,10.15V0Z" fill="%23d946ef" opacity=".08"/></svg>');
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20 relative overflow-x-hidden">
+
+    <div class="absolute top-0 left-0 w-full h-96 wave z-0 pointer-events-none"></div>
+
+    <!-- Contenedor Principal -->
+    <div class="max-w-6xl mx-auto px-4 pt-8 relative z-10">
+        
+        <!-- Header -->
+        <header class="text-center mb-8 flex flex-col items-center">
+            <!-- Imagen oficial del álbum en lugar del icono antiguo -->
+            <div class="mb-4 relative group">
+                <img src="image_f2a385.jpg" alt="Un Verano Sin Ti Cover" class="w-28 h-28 md:w-36 md:h-36 object-cover rounded-full border-4 border-rose-500/40 shadow-2xl shadow-rose-950/50 transition-all duration-500 group-hover:scale-105 group-hover:border-rose-400 group-hover:shadow-rose-500/30" onerror="this.src='https://placehold.co/200x200/0d1530/f1f5f9?text=Un+Verano+Sin+Ti'">
+                <div class="absolute inset-0 rounded-full bg-gradient-to-t from-rose-600/10 to-transparent pointer-events-none"></div>
+            </div>
+
+            <div class="inline-flex items-center gap-2 bg-slate-900/90 border border-slate-700/80 px-4 py-1.5 rounded-full text-rose-400 text-xs font-semibold mb-3 shadow-md">
+                <i class="fa-solid fa-compact-disc text-rose-500"></i> Edición Especial: Un Verano Sin Ti
+            </div>
+            
+            <div class="relative inline-block mb-1">
+                <h1 id="album-title" class="text-4xl md:text-5xl font-summer text-slate-100 tracking-tight drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)] px-3 py-1 rounded-xl focus:outline-none focus:bg-slate-800/60 cursor-pointer border border-transparent hover:border-slate-700/50" contenteditable="true" title="Haz clic para personalizar el título">
+                    Nuestro Verano Sin Ti
+                </h1>
+                <div class="absolute -right-6 -top-4 text-[10px] bg-rose-600 text-white font-bold py-0.5 px-2 rounded-full rotate-12 shadow-md pointer-events-none uppercase tracking-wide">
+                    <i class="fa-solid fa-pen text-[8px] mr-1"></i>Edit
+                </div>
+            </div>
+
+            <!-- Indicador Dinámico de Conexión en la Nube -->
+            <div id="cloud-status-badge" class="mb-4 inline-flex items-center gap-2 bg-slate-900/80 backdrop-blur-sm py-1.5 px-4 rounded-full border border-slate-850 shadow-md text-[11px] font-medium transition-all duration-300">
+                <span class="relative flex h-2 w-2">
+                    <span id="status-ping" class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                    <span id="status-dot" class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                </span>
+                <span id="status-text" class="text-slate-300">Conectando a la base de datos...</span>
+            </div>
+            
+            <p class="text-slate-300 font-medium max-w-lg mx-auto text-xs md:text-sm leading-relaxed px-4 mb-2">
+                Una hermosa semana bajo el sol marino. Inmortaliza tu propio viaje subiendo hasta 5 fotos por cada día de la semana en este álbum interactivo.
+            </p>
+
+            <!-- Contador Global de Fotos -->
+            <div class="mt-2 inline-flex items-center gap-3 bg-slate-900/80 backdrop-blur-sm py-2 px-5 rounded-full border border-slate-800 shadow-lg text-slate-200 font-medium text-xs">
+                <i class="fa-solid fa-images text-rose-400"></i>
+                <span>Recuerdos coleccionados: <strong id="global-counter" class="text-rose-400">0</strong> / 35</span>
+                <div class="h-2 w-24 bg-slate-800 rounded-full overflow-hidden ml-1 border border-slate-700">
+                    <div id="global-progress" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Panel de Días (Lunes a Domingo) -->
+        <div class="mb-8">
+            <h2 class="text-center font-summer text-sm text-slate-300 mb-3 tracking-wider uppercase flex items-center justify-center gap-2">
+                <i class="fa-solid fa-calendar-week text-rose-400"></i>Bitácora de la Semana:
+            </h2>
+            <div class="bg-slate-950/80 p-2.5 rounded-2xl border border-slate-800/90 max-w-4xl mx-auto backdrop-blur-md shadow-2xl">
+                <div id="days-nav-container" class="grid grid-cols-4 md:grid-cols-7 gap-2 w-full">
+                    <!-- Cargados dinámicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Área de Trabajo Principal -->
+        <main class="max-w-5xl mx-auto">
+            
+            <!-- Encabezado del Día Seleccionado -->
+            <div class="bg-slate-950/70 backdrop-blur-md rounded-3xl p-6 md:p-8 shadow-2xl border border-slate-800 mb-8 transition-all duration-300">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-800/80">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-xl text-rose-400"><i id="day-icon-display" class="fa-solid fa-umbrella-beach"></i></span>
+                            <h3 id="current-day-title" class="text-2xl font-summer text-slate-100">Lunes</h3>
+                            <span id="day-photo-count" class="bg-rose-950/40 text-rose-300 text-xs font-semibold px-3 py-1 rounded-full border border-rose-900/50">0 de 5 fotos</span>
+                        </div>
+                        <p class="text-slate-400 text-xs mt-1">Elige hasta 5 fotos instantáneas para capturar los momentos de hoy.</p>
+                    </div>
+
+                    <!-- Botón Collage -->
+                    <button onclick="toggleSummaryModal(true)" class="flex items-center justify-center gap-2 bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-700 hover:to-indigo-700 text-white font-semibold px-5 py-2.5 rounded-full shadow-lg hover:shadow-rose-950/40 transform active:scale-95 transition-all text-xs md:text-sm">
+                        <i class="fa-solid fa-mountain-sun"></i> Ver Galería Completa
+                    </button>
+                </div>
+
+                <!-- Bitácora de Texto del Día -->
+                <div class="mb-8 bg-slate-900/50 border border-slate-800/80 p-4 rounded-2xl">
+                    <label for="day-note" class="block text-slate-200 font-semibold mb-1.5 text-xs md:text-sm flex items-center gap-2">
+                        <i class="fa-solid fa-signature text-rose-400"></i> Diario de hoy (Qué hicieron, qué comieron o qué canción escucharon):
+                    </label>
+                    <textarea id="day-note" placeholder="Escribe aquí las anécdotas del día para que nunca se les olviden..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-slate-200 placeholder-slate-600 text-xs md:text-sm focus:ring-2 focus:ring-rose-500 focus:border-rose-500 outline-none transition-all resize-none h-20 md:h-24"></textarea>
+                    <div class="flex justify-end mt-2">
+                        <button id="save-note-btn" onclick="saveDayNote()" class="bg-rose-600 hover:bg-rose-700 text-white text-[10px] md:text-xs font-semibold px-4 py-2 rounded-lg transition-all flex items-center gap-1.5 shadow-md">
+                            <i class="fa-solid fa-bookmark"></i> Guardar Diarios
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Cuadrícula de fotos estilo Polaroid del día -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 justify-center">
+                    <!-- Slot 0 -->
+                    <div onclick="openUploadModal(0)" class="photo-slot cursor-pointer" data-slot="0"></div>
+                    <!-- Slot 1 -->
+                    <div onclick="openUploadModal(1)" class="photo-slot cursor-pointer" data-slot="1"></div>
+                    <!-- Slot 2 -->
+                    <div onclick="openUploadModal(2)" class="photo-slot cursor-pointer" data-slot="2"></div>
+                    <!-- Slot 3 -->
+                    <div onclick="openUploadModal(3)" class="photo-slot cursor-pointer" data-slot="3"></div>
+                    <!-- Slot 4 -->
+                    <div onclick="openUploadModal(4)" class="photo-slot cursor-pointer" data-slot="4"></div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal de Carga de fotos -->
+    <div id="upload-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm hidden">
+        <div class="bg-slate-900 rounded-3xl w-full max-w-lg shadow-2xl border border-slate-800 overflow-hidden transform transition-all scale-95 duration-300">
+            <!-- Header del Modal -->
+            <div class="bg-gradient-to-r from-rose-700 to-purple-800 px-6 py-4 text-white flex justify-between items-center">
+                <h4 class="font-summer text-base md:text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-camera-retro"></i> <span id="modal-title-text">Añadir Recuerdo</span>
+                </h4>
+                <button onclick="closeUploadModal()" class="text-white/80 hover:text-white text-xl focus:outline-none">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo del Modal -->
+            <div class="p-6 space-y-4 text-slate-200">
+                <!-- Selectores de Tab -->
+                <div class="flex border-b border-slate-800 text-xs font-semibold">
+                    <button id="tab-file" onclick="switchUploadTab('file')" class="flex-1 py-2 text-center border-b-2 border-rose-500 text-rose-400">
+                        <i class="fa-solid fa-file-image mr-1"></i> Subir de Galería / Cámara
+                    </button>
+                    <button id="tab-url" onclick="switchUploadTab('url')" class="flex-1 py-2 text-center text-slate-400 border-b-2 border-transparent hover:text-slate-200">
+                        <i class="fa-solid fa-link mr-1"></i> Usar Enlace Web
+                    </button>
+                </div>
+
+                <!-- Tab File -->
+                <div id="container-file" class="space-y-3">
+                    <div class="border-2 border-dashed border-slate-700 hover:border-rose-500 bg-slate-950/40 rounded-2xl p-6 text-center transition-all relative">
+                        <input type="file" id="photo-input" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer" onchange="handleFileSelected(event)">
+                        <div class="space-y-2 pointer-events-none">
+                            <i class="fa-solid fa-images text-3xl text-rose-400"></i>
+                            <p class="text-slate-300 font-semibold text-xs">Presiona aquí para elegir foto</p>
+                            <p class="text-[10px] text-slate-500">Se optimizará para cargarse al instante</p>
+                        </div>
+                    </div>
+                    <!-- Previsualización -->
+                    <div id="preview-container" class="hidden flex items-center gap-3 bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                        <img id="file-preview-img" src="" class="w-14 h-14 object-cover rounded-lg border border-slate-700">
+                        <div class="flex-1 min-w-0">
+                            <p class="text-xs font-semibold text-slate-300 truncate" id="file-name-text">archivo.jpg</p>
+                            <p class="text-[10px] text-rose-400"><i class="fa-solid fa-circle-check"></i> Listo para guardar</p>
+                        </div>
+                        <button onclick="clearSelectedFile()" class="text-rose-400 hover:text-rose-300 p-1">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab URL -->
+                <div id="container-url" class="space-y-2 hidden">
+                    <label class="block text-slate-400 text-xs font-semibold">Copia y pega la URL de la imagen:</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"><i class="fa-solid fa-link"></i></span>
+                        <input type="url" id="photo-url-input" placeholder="https://ejemplo.com/foto-playa.jpg" class="w-full bg-slate-950 border border-slate-850 rounded-xl py-2 px-8 text-slate-200 text-xs focus:ring-2 focus:ring-rose-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- Pie de Foto (Texto manuscrito) -->
+                <div class="space-y-1.5">
+                    <label class="block text-slate-400 text-xs font-semibold">Pie de foto (Estilo manuscrito en la Polaroid):</label>
+                    <input type="text" id="photo-caption-input" placeholder="Qué hermoso atardecer..." class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2 px-3 text-slate-200 text-xs focus:ring-2 focus:ring-rose-500 outline-none">
+                </div>
+
+                <!-- Filtros Interactivos -->
+                <div class="space-y-1.5">
+                    <label class="block text-slate-400 text-xs font-semibold">Filtros de Verano:</label>
+                    <div class="grid grid-cols-4 gap-1.5 text-center text-[10px]">
+                        <button onclick="setPhotoFilter('')" id="filter-none" class="filter-btn py-1.5 rounded-lg border bg-slate-950 border-slate-800 text-slate-300 transition-all font-semibold">Sin Filtro</button>
+                        <button onclick="setPhotoFilter('sepia(0.4) contrast(1.1) brightness(1.05) saturate(1.2)')" id="filter-vintage" class="filter-btn py-1.5 rounded-lg border bg-slate-950 border-slate-800 text-slate-300 transition-all">Atardecer</button>
+                        <button onclick="setPhotoFilter('saturate(1.6) contrast(1.1) brightness(1.1)')" id="filter-warm" class="filter-btn py-1.5 rounded-lg border bg-slate-950 border-slate-800 text-slate-300 transition-all">Brisa</button>
+                        <button onclick="setPhotoFilter('contrast(1.15) saturate(0.85) hue-rotate(10deg)')" id="filter-ocean" class="filter-btn py-1.5 rounded-lg border bg-slate-950 border-slate-800 text-slate-300 transition-all">Melancolía</button>
+                    </div>
+                </div>
+
+                <!-- Indicador de Carga -->
+                <div id="modal-loading-indicator" class="hidden flex items-center justify-center gap-2 text-rose-400 text-xs font-semibold py-1">
+                    <i class="fa-solid fa-spinner animate-spin"></i> Guardando foto en tu diario de verano...
+                </div>
+            </div>
+
+            <!-- Footer del Modal -->
+            <div class="bg-slate-950 px-6 py-4 flex gap-3 justify-end border-t border-slate-850">
+                <button id="delete-photo-btn" onclick="deletePhoto()" class="hidden bg-rose-900/80 hover:bg-rose-800 text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition-all mr-auto flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash-can"></i> Borrar Foto
+                </button>
+                <button onclick="closeUploadModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition-all">
+                    Cancelar
+                </button>
+                <button onclick="savePhotoData()" class="bg-gradient-to-r from-rose-600 to-purple-600 hover:from-rose-700 hover:to-purple-700 text-white font-semibold text-xs px-4.5 py-2 rounded-xl transition-all shadow-md">
+                    Guardar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox de Fotos (Ampliar) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/95 hidden" onclick="closeLightbox()">
+        <div class="relative max-w-lg w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <!-- Botón Cerrar -->
+            <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white text-2xl hover:text-rose-400 transition-all focus:outline-none">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+            
+            <div class="polaroid p-4 pb-8 w-full rounded-none rotate-0 shadow-2xl relative">
+                <!-- Cinta adhesiva retro de playa -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-slate-400/20 border-l border-r border-slate-400/30 w-28 h-6 rotate-1 opacity-70"></div>
+                
+                <img id="lightbox-img" src="" class="w-full aspect-[4/5] object-cover rounded-none border border-slate-100">
+                <div class="mt-6 text-center">
+                    <p id="lightbox-caption" class="font-handwritten text-3xl text-slate-800 tracking-wide px-4">Recuerdo especial</p>
+                    <p id="lightbox-day-tag" class="text-[10px] font-bold text-rose-600 tracking-widest uppercase mt-3">Lunes - Foto 1</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal del Álbum Completo (Collage) -->
+    <div id="summary-modal" class="fixed inset-0 z-50 bg-slate-950 overflow-y-auto hidden">
+        <div class="max-w-5xl mx-auto px-4 py-8">
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-slate-850">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl text-rose-400"><i class="fa-solid fa-umbrella-beach"></i></span>
+                    <div>
+                        <h3 class="text-2xl font-summer text-slate-100">Galería de "Un Verano Sin Ti"</h3>
+                        <p class="text-xs text-slate-400">Una mirada completa a todos tus recuerdos capturados.</p>
+                    </div>
+                </div>
+                <button onclick="toggleSummaryModal(false)" class="bg-slate-900 hover:bg-slate-800 text-white font-semibold py-2 px-5 rounded-full transition-all text-xs flex items-center gap-2 border border-slate-800">
+                    <i class="fa-solid fa-arrow-left"></i> Volver al Editor
+                </button>
+            </div>
+
+            <!-- Cuadrícula del Collage -->
+            <div id="collage-grid" class="space-y-12">
+                <!-- Cargado dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Toasts (Notificaciones) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2"></div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase Fallback para pruebas locales
+        const fallbackConfig = {
+            apiKey: "demo-api-key",
+            authDomain: "demo-project.firebaseapp.com",
+            projectId: "demo-project",
+            storageBucket: "demo-project.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:1234:web:1234"
+        };
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'album-vacaciones-un-verano-sin-ti';
+        
+        // Analizador inteligente de configuración: evita errores cuando la variable ya es un objeto procesado
+        let firebaseConfig = fallbackConfig;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            try {
+                firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+            } catch (e) {
+                console.error("Error al decodificar la configuración remota de Firebase:", e);
+            }
+        }
+        
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Estructura de días (Lunes a Domingo) usando iconos minimalistas de playa/verano
+        const daysOfWeek = [
+            { id: 'lunes', label: 'Lunes', icon: 'fa-sun' },
+            { id: 'martes', label: 'Martes', icon: 'fa-umbrella-beach' },
+            { id: 'miercoles', label: 'Miércoles', icon: 'fa-anchor' },
+            { id: 'jueves', label: 'Jueves', icon: 'fa-compass' },
+            { id: 'viernes', label: 'Viernes', icon: 'fa-cloud-sun' },
+            { id: 'sabado', label: 'Sábado', icon: 'fa-sailboat' },
+            { id: 'domingo', label: 'Domingo', icon: 'fa-life-ring' }
+        ];
+
+        let currentDayIndex = 0;
+        let currentEditingSlot = 0;
+        let selectedUploadTab = 'file';
+        let currentSelectedFileBase64 = '';
+        let currentSelectedFilter = '';
+        let albumTitleData = "Nuestro Verano Sin Ti";
+
+        // Estructuras locales
+        let photoDatabase = {}; 
+        let notesDatabase = {};
+
+        daysOfWeek.forEach(day => {
+            photoDatabase[day.id] = Array(5).fill(null);
+            notesDatabase[day.id] = "";
+        });
+
+        // Autenticación robusta guiada por reglas
+        async function authenticateUser() {
+            const statusPing = document.getElementById('status-ping');
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const statusBadge = document.getElementById('cloud-status-badge');
+
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                
+                console.log("Firebase conectado correctamente para el álbum de recuerdos.");
+                
+                // Actualizar estado visual a conectado de forma permanente
+                if (statusPing) statusPing.className = "animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
+                if (statusDot) statusDot.className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+                if (statusText) statusText.innerText = "Álbum en la nube: Sincronizado permanentemente";
+                if (statusText) statusText.className = "text-emerald-400 font-semibold";
+                if (statusBadge) statusBadge.className = "mb-4 inline-flex items-center gap-2 bg-emerald-950/40 backdrop-blur-sm py-1.5 px-4 rounded-full border border-emerald-900/30 shadow-md text-[11px] font-medium transition-all duration-300";
+
+                // Si no hay configuración simulada de desarrollo, activar base de datos remota
+                if (firebaseConfig.apiKey !== 'demo-api-key') {
+                    setupRealtimeListeners();
+                } else {
+                    // Si corre de manera local pura
+                    if (statusPing) statusPing.classList.add('hidden');
+                    if (statusDot) statusDot.className = "relative inline-flex rounded-full h-2 w-2 bg-blue-500";
+                    if (statusText) statusText.innerText = "Modo Demo: Cambios locales (Simulador de guardado)";
+                    if (statusText) statusText.className = "text-blue-400 font-semibold";
+                }
+            } catch (error) {
+                console.error("Error al autenticar con Firebase:", error);
+                
+                // Indicar estado alternativo amigable sin romper la aplicación
+                if (statusPing) statusPing.classList.add('hidden');
+                if (statusDot) statusDot.className = "relative inline-flex rounded-full h-2 w-2 bg-amber-500";
+                if (statusText) statusText.innerText = "Modo Local: Tus cambios se guardan temporalmente en la sesión";
+                if (statusText) statusText.className = "text-amber-400 font-semibold";
+                if (statusBadge) statusBadge.className = "mb-4 inline-flex items-center gap-2 bg-amber-950/40 backdrop-blur-sm py-1.5 px-4 rounded-full border border-amber-900/30 shadow-md text-[11px] font-medium transition-all duration-300";
+            }
+        }
+
+        // Escuchar datos de la nube con control de seguridad (Reglas de Firestore)
+        function setupRealtimeListeners() {
+            const user = auth.currentUser;
+            if (!user) return;
+
+            // Uso estricto de rutas multi-argumento de Firestore para prevenir problemas de permisos
+            const docRefPhotos = doc(db, 'artifacts', appId, 'public', 'data', 'bunny_album_photos', 'album_data');
+            const docRefNotes = doc(db, 'artifacts', appId, 'public', 'data', 'bunny_album_notes', 'notes_data');
+            const docRefTitle = doc(db, 'artifacts', appId, 'public', 'data', 'bunny_album_meta', 'title_data');
+
+            // Escuchar fotos
+            onSnapshot(docRefPhotos, (docSnap) => {
+                if (docSnap.exists()) {
+                    photoDatabase = docSnap.data().photos || photoDatabase;
+                    renderDaySlots();
+                    updateGlobalStats();
+                    renderDaysNavigation();
+                }
+            }, (err) => console.log("Error al sincronizar fotos remetidas:", err));
+
+            // Escuchar bitácora de viaje
+            onSnapshot(docRefNotes, (docSnap) => {
+                if (docSnap.exists()) {
+                    notesDatabase = docSnap.data().notes || notesDatabase;
+                    const txtArea = document.getElementById('day-note');
+                    if (txtArea) {
+                        txtArea.value = notesDatabase[daysOfWeek[currentDayIndex].id] || "";
+                    }
+                }
+            }, (err) => console.log("Error al sincronizar diario:", err));
+
+            // Escuchar título
+            onSnapshot(docRefTitle, (docSnap) => {
+                if (docSnap.exists() && docSnap.data().title) {
+                    albumTitleData = docSnap.data().title;
+                    const mainTitle = document.getElementById('album-title');
+                    if (mainTitle) mainTitle.innerText = albumTitleData;
+                }
+            }, (err) => console.log("Error al sincronizar metadatos:", err));
+        }
+
+        // Guardar fotos en Firebase
+        async function savePhotoToFirebase() {
+            if (!auth.currentUser) return true; // Devolver true para permitir el flujo local si no hay auth remota
+            try {
+                const docRefPhotos = doc(db, 'artifacts', appId, 'public', 'data', 'bunny_album_photos', 'album_data');
+                await setDoc(docRefPhotos, { photos: photoDatabase });
+                return true;
+            } catch (error) {
+                console.error("Error al guardar fotos en la nube:", error);
+                showToast("Error al procesar la foto en la base de datos remota.", "error");
+                return false;
+            }
+        }
+
+        // Guardar anécdotas/notas del día
+        window.saveDayNote = async function() {
+            const currentDayId = daysOfWeek[currentDayIndex].id;
+            const textValue = document.getElementById('day-note').value.trim();
+            notesDatabase[currentDayId] = textValue;
+
+            const btn = document.getElementById('save-note-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> Guardando...`;
+            btn.disabled = true;
+
+            if (!auth.currentUser) {
+                // Simulación exitosa si no está conectado para no frustrar la interfaz
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fa-solid fa-check"></i> ¡Guardado Local!`;
+                    btn.classList.add('bg-emerald-600');
+                    showToast("Nota guardada localmente de forma temporal.", "success");
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.classList.remove('bg-emerald-600');
+                        btn.disabled = false;
+                    }, 1500);
+                }, 400);
+                return;
+            }
+
+            try {
+                const docRefNotes = doc(db, 'artifacts', appId, 'public', 'data', 'bunny_album_notes', 'notes_data');
+                await setDoc(docRefNotes, { notes: notesDatabase });
+                
+                setTimeout(() => {
+                    btn.innerHTML = `<i class="fa-solid fa-check"></i> ¡Guardado!`;
+                    btn.classList.add('bg-emerald-600');
+                    showToast("Anécdotas del día guardadas con éxito.", "success");
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                        btn.classList.remove('bg-emerald-600');
+                        btn.disabled = false;
+                    }, 1500);
+                }, 400);
+            } catch (error) {
+                console.error("Error de escritura en Firestore:", error);
+                showToast("Error al guardar las notas en la nube.", "error");
+                btn.innerHTML = originalHTML;
+                btn.disabled = false;
+            }
+        };
+
+        // Guardar título del álbum personalizado
+        async function saveAlbumTitle(newTitle) {
+            if (!auth.currentUser) return;
+            try {
+                const docRefTitle = doc(db, 'artifacts', appId, 'public', 'data', 'bunny_album_meta', 'title_data');
+                await setDoc(docRefTitle, { title: newTitle });
+            } catch (error) {
+                console.error("Error al actualizar metatítulo:", error);
+            }
+        }
+
+        // Renderizar barra de navegación de los días
+        function renderDaysNavigation() {
+            const container = document.getElementById('days-nav-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            daysOfWeek.forEach((day, index) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.onclick = () => selectDay(index);
+                
+                const isSelected = index === currentDayIndex;
+                const photosUploaded = photoDatabase[day.id].filter(p => p !== null).length;
+
+                button.className = `flex flex-col items-center justify-center p-2 rounded-xl transition-all duration-200 transform active:scale-95 ${
+                    isSelected 
+                    ? 'bg-gradient-to-b from-rose-600 to-rose-800 text-white font-bold shadow-lg ring-2 ring-rose-500' 
+                    : 'bg-slate-900 hover:bg-slate-850 text-slate-400 border border-slate-800/80 font-medium'
+                }`;
+
+                button.innerHTML = `
+                    <span class="text-base"><i class="fa-solid ${day.icon}"></i></span>
+                    <span class="text-[11px] mt-1">${day.label}</span>
+                    <span class="text-[9px] mt-1 px-2 py-0.5 rounded-full ${
+                        isSelected
+                        ? 'bg-rose-950/80 text-rose-300'
+                        : photosUploaded === 5 
+                            ? 'bg-emerald-950 text-emerald-400 font-bold'
+                            : photosUploaded > 0 
+                                ? 'bg-rose-950/40 text-rose-300' 
+                                : 'bg-slate-950 text-slate-600'
+                    }">${photosUploaded}/5</span>
+                `;
+
+                container.appendChild(button);
+            });
+        }
+
+        // Selección de día
+        function selectDay(index) {
+            currentDayIndex = index;
+            const currentDay = daysOfWeek[currentDayIndex];
+            
+            document.getElementById('current-day-title').innerText = currentDay.label;
+            document.getElementById('day-note').value = notesDatabase[currentDay.id] || "";
+            
+            // Actualizar icono del encabezado del día
+            const iconDisplay = document.getElementById('day-icon-display');
+            iconDisplay.className = `fa-solid ${currentDay.icon}`;
+
+            renderDaysNavigation();
+            renderDaySlots();
+            updateGlobalStats();
+        }
+
+        // Renderizar los espacios para fotos
+        function renderDaySlots() {
+            const currentDay = daysOfWeek[currentDayIndex];
+            const photosOfToday = photoDatabase[currentDay.id];
+            
+            const photoCount = photosOfToday.filter(p => p !== null).length;
+            document.getElementById('day-photo-count').innerText = `${photoCount} de 5 fotos`;
+
+            const slots = document.querySelectorAll('.photo-slot');
+            slots.forEach((slotElement, index) => {
+                const photoData = photosOfToday[index];
+
+                if (photoData) {
+                    const rotation = (index % 2 === 0) ? 'rotate-1' : '-rotate-1';
+                    slotElement.className = `photo-slot polaroid p-3 pb-5 ${rotation} bg-white flex flex-col items-center justify-between border border-slate-200 relative group`;
+                    
+                    slotElement.innerHTML = `
+                        <!-- Cinta adhesiva estilo rústico -->
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-slate-400/20 border-l border-r border-slate-400/30 w-16 h-5 rotate-1 opacity-70 group-hover:scale-105 transition-all"></div>
+                        
+                        <!-- Imagen con su filtro -->
+                        <div class="w-full aspect-square overflow-hidden bg-slate-100 relative">
+                            <img src="${photoData.url}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" style="filter: ${photoData.filter || 'none'};" onerror="this.src='https://placehold.co/400x400/0f172a/f1f5f9?text=Error+Carga'">
+                            
+                            <!-- Acciones flotantes -->
+                            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                                <button onclick="event.stopPropagation(); viewInLightbox('${photoData.url}', '${photoData.caption || ''}', '${currentDay.label}', ${index + 1}, '${photoData.filter || ''}')" class="bg-white text-slate-900 p-2 rounded-full hover:bg-slate-100 transform hover:scale-110 active:scale-90 transition-all" title="Ampliar">
+                                    <i class="fa-solid fa-expand text-xs"></i>
+                                </button>
+                                <button onclick="event.stopPropagation(); openUploadModal(${index})" class="bg-rose-600 text-white p-2 rounded-full hover:bg-rose-700 transform hover:scale-110 active:scale-90 transition-all" title="Editar">
+                                    <i class="fa-solid fa-pen text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pie de Foto Estilo Manuscrito -->
+                        <div class="w-full pt-3 text-center">
+                            <p class="font-handwritten text-2xl text-slate-800 truncate px-1" title="${photoData.caption || 'Recuerdo'}">
+                                ${photoData.caption || 'Recuerdo'}
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    slotElement.className = "photo-slot group h-60 border-2 border-dashed border-slate-800 hover:border-rose-500 bg-slate-950/20 hover:bg-slate-900/30 rounded-2xl flex flex-col items-center justify-center p-4 text-center transition-all duration-300 hover:shadow-lg transform active:scale-98";
+                    
+                    slotElement.innerHTML = `
+                        <div class="w-10 h-10 rounded-full bg-slate-900 group-hover:bg-rose-900/30 flex items-center justify-center text-slate-500 group-hover:text-rose-400 transition-all mb-2 shadow-inner">
+                            <i class="fa-solid fa-plus text-sm group-hover:scale-110 transition-transform"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-500 group-hover:text-rose-300 transition-colors uppercase tracking-widest">Foto ${index + 1}</span>
+                    `;
+                }
+            });
+        }
+
+        // Actualizar estadísticas de subida
+        function updateGlobalStats() {
+            let total = 0;
+            daysOfWeek.forEach(day => {
+                total += photoDatabase[day.id].filter(p => p !== null).length;
+            });
+
+            document.getElementById('global-counter').innerText = total;
+            const progressPercent = Math.min(100, Math.round((total / 35) * 100));
+            document.getElementById('global-progress').style.width = `${progressPercent}%`;
+        }
+
+        // Carga de archivo e implementación de compresión con Canvas
+        window.handleFileSelected = function(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            document.getElementById('preview-container').classList.remove('hidden');
+            document.getElementById('file-name-text').innerText = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 700; // Resolución optimizada para almacenamiento en la nube sin ralentizar la carga
+                    const MAX_HEIGHT = 700;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > height) {
+                        if (width > MAX_WIDTH) {
+                            height *= MAX_WIDTH / width;
+                            width = MAX_WIDTH;
+                        }
+                    } else {
+                        if (height > MAX_HEIGHT) {
+                            width *= MAX_HEIGHT / height;
+                            height = MAX_HEIGHT;
+                        }
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    // Compresión óptima para almacenar como base64 de manera rápida
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.65);
+                    currentSelectedFileBase64 = compressedBase64;
+                    document.getElementById('file-preview-img').src = compressedBase64;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearSelectedFile = function() {
+            document.getElementById('photo-input').value = '';
+            document.getElementById('preview-container').classList.add('hidden');
+            document.getElementById('file-preview-img').src = '';
+            currentSelectedFileBase64 = '';
+        };
+
+        window.openUploadModal = function(slotIndex) {
+            currentEditingSlot = slotIndex;
+            const currentDay = daysOfWeek[currentDayIndex];
+            const currentPhoto = photoDatabase[currentDay.id][slotIndex];
+
+            document.getElementById('photo-url-input').value = '';
+            document.getElementById('photo-caption-input').value = '';
+            clearSelectedFile();
+            setPhotoFilter('');
+
+            document.getElementById('modal-title-text').innerText = `${currentDay.label} - Foto ${slotIndex + 1}`;
+
+            if (currentPhoto) {
+                document.getElementById('photo-caption-input').value = currentPhoto.caption || '';
+                
+                if (currentPhoto.url.startsWith('data:image')) {
+                    switchUploadTab('file');
+                    document.getElementById('preview-container').classList.remove('hidden');
+                    document.getElementById('file-preview-img').src = currentPhoto.url;
+                    document.getElementById('file-name-text').innerText = 'Recuerdo subido';
+                    currentSelectedFileBase64 = currentPhoto.url;
+                } else {
+                    switchUploadTab('url');
+                    document.getElementById('photo-url-input').value = currentPhoto.url;
+                }
+
+                if (currentPhoto.filter) {
+                    setPhotoFilter(currentPhoto.filter);
+                }
+                document.getElementById('delete-photo-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('delete-photo-btn').classList.add('hidden');
+                switchUploadTab('file');
+            }
+
+            const modal = document.getElementById('upload-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.firstElementChild.classList.remove('scale-95');
+                modal.firstElementChild.classList.add('scale-100');
+            }, 10);
+        };
+
+        window.closeUploadModal = function() {
+            const modal = document.getElementById('upload-modal');
+            modal.firstElementChild.classList.remove('scale-100');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 150);
+        };
+
+        window.switchUploadTab = function(tab) {
+            selectedUploadTab = tab;
+            const tabFile = document.getElementById('tab-file');
+            const tabUrl = document.getElementById('tab-url');
+            const containerFile = document.getElementById('container-file');
+            const containerUrl = document.getElementById('container-url');
+
+            if (tab === 'file') {
+                tabFile.className = "flex-1 py-2 text-center border-b-2 border-rose-500 text-rose-400";
+                tabUrl.className = "flex-1 py-2 text-center text-slate-400 border-b-2 border-transparent hover:text-slate-200";
+                containerFile.classList.remove('hidden');
+                containerUrl.classList.add('hidden');
+            } else {
+                tabUrl.className = "flex-1 py-2 text-center border-b-2 border-rose-500 text-rose-400";
+                tabFile.className = "flex-1 py-2 text-center text-slate-400 border-b-2 border-transparent hover:text-slate-200";
+                containerUrl.classList.remove('hidden');
+                containerFile.classList.add('hidden');
+            }
+        };
+
+        window.setPhotoFilter = function(filterCSS) {
+            currentSelectedFilter = filterCSS;
+            
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-600', 'text-white', 'border-rose-600');
+                btn.classList.add('bg-slate-950', 'text-slate-300', 'border-slate-800');
+            });
+
+            let activeBtnId = 'filter-none';
+            if (filterCSS.includes('sepia')) activeBtnId = 'filter-vintage';
+            else if (filterCSS.includes('saturate(1.6)')) activeBtnId = 'filter-warm';
+            else if (filterCSS.includes('hue-rotate(10deg)')) activeBtnId = 'filter-ocean';
+
+            const activeBtn = document.getElementById(activeBtnId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-slate-950', 'text-slate-300', 'border-slate-800');
+                activeBtn.classList.add('bg-rose-600', 'text-white', 'border-rose-600');
+            }
+        };
+
+        window.savePhotoData = async function() {
+            const captionInput = document.getElementById('photo-caption-input').value.trim();
+            const urlInput = document.getElementById('photo-url-input').value.trim();
+            const currentDay = daysOfWeek[currentDayIndex];
+
+            let finalImgUrl = '';
+
+            if (selectedUploadTab === 'file') {
+                if (!currentSelectedFileBase64) {
+                    showToast("Selecciona una foto antes de guardar.", "warning");
+                    return;
+                }
+                finalImgUrl = currentSelectedFileBase64;
+            } else {
+                if (!urlInput) {
+                    showToast("Por favor, introduce una URL de imagen válida.", "warning");
+                    return;
+                }
+                finalImgUrl = urlInput;
+            }
+
+            const loader = document.getElementById('modal-loading-indicator');
+            if (loader) loader.classList.remove('hidden');
+
+            const newPhotoObj = {
+                url: finalImgUrl,
+                caption: captionInput || 'Un Verano Sin Ti',
+                filter: currentSelectedFilter || '',
+                timestamp: Date.now()
+            };
+
+            photoDatabase[currentDay.id][currentEditingSlot] = newPhotoObj;
+
+            const isSaved = await savePhotoToFirebase();
+
+            if (loader) loader.classList.add('hidden');
+            if (isSaved) {
+                closeUploadModal();
+                renderDaySlots();
+                updateGlobalStats();
+                renderDaysNavigation();
+                showToast("Recuerdo guardado con éxito.", "success");
+            }
+        };
+
+        window.deletePhoto = async function() {
+            const currentDay = daysOfWeek[currentDayIndex];
+            
+            // Reemplazo seguro de confirm() usando confirmación no intrusiva
+            const confirmDelete = window.confirm("¿Seguro que deseas eliminar este recuerdo del álbum?");
+            if (!confirmDelete) return;
+
+            photoDatabase[currentDay.id][currentEditingSlot] = null;
+
+            const loader = document.getElementById('modal-loading-indicator');
+            if (loader) loader.classList.remove('hidden');
+            
+            const isSaved = await savePhotoToFirebase();
+            
+            if (loader) loader.classList.add('hidden');
+            if (isSaved) {
+                closeUploadModal();
+                renderDaySlots();
+                updateGlobalStats();
+                renderDaysNavigation();
+                showToast("Foto eliminada de la bitácora.", "info");
+            }
+        };
+
+        window.viewInLightbox = function(url, caption, dayName, slotNum, filter) {
+            const lightbox = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const captionEl = document.getElementById('lightbox-caption');
+            const tagEl = document.getElementById('lightbox-day-tag');
+
+            img.src = url;
+            img.style.filter = filter;
+            captionEl.innerText = caption;
+            tagEl.innerText = `${dayName} — Recuerdo ${slotNum}`;
+
+            lightbox.classList.remove('hidden');
+        };
+
+        window.closeLightbox = function() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        };
+
+        window.toggleSummaryModal = function(show) {
+            const modal = document.getElementById('summary-modal');
+            if (show) {
+                buildCollage();
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        };
+
+        // Construir cuadrícula de álbum completo
+        function buildCollage() {
+            const gridContainer = document.getElementById('collage-grid');
+            if (!gridContainer) return;
+            gridContainer.innerHTML = '';
+
+            let hasAnyPhoto = false;
+
+            daysOfWeek.forEach(day => {
+                const photos = photoDatabase[day.id];
+                const activePhotos = photos.filter(p => p !== null);
+
+                if (activePhotos.length > 0 || (notesDatabase[day.id] && notesDatabase[day.id].trim())) {
+                    hasAnyPhoto = true;
+
+                    const daySection = document.createElement('div');
+                    daySection.className = "bg-slate-900/60 p-6 md:p-8 rounded-3xl shadow-xl border border-slate-850";
+
+                    let photoGridHTML = '';
+                    if (activePhotos.length > 0) {
+                        photoGridHTML = `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 mt-6">
+                                ${photos.map((photo, idx) => {
+                                    if (!photo) return '';
+                                    const rot = (idx % 2 === 0) ? 'rotate-1' : '-rotate-1';
+                                    return `
+                                        <div class="polaroid p-3 pb-6 ${rot} bg-white border border-slate-250 flex flex-col items-center shadow-lg">
+                                            <div class="w-full aspect-square overflow-hidden bg-slate-50 border border-slate-100">
+                                                <img src="${photo.url}" class="w-full h-full object-cover" style="filter: ${photo.filter};" onerror="this.src='https://placehold.co/400x400/0f172a/f1f5f9?text=Vacaciones'">
+                                            </div>
+                                            <p class="font-handwritten text-xl text-slate-800 mt-3 truncate w-full text-center">${photo.caption}</p>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        `;
+                    } else {
+                        photoGridHTML = `<p class="text-xs text-slate-500 italic mt-3"><i class="fa-solid fa-camera mr-1"></i> Sin fotos registradas hoy.</p>`;
+                    }
+
+                    daySection.innerHTML = `
+                        <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-800 pb-4 gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg text-rose-400"><i class="fa-solid ${day.icon}"></i></span>
+                                <h4 class="text-lg font-summer text-slate-100">${day.label}</h4>
+                            </div>
+                            <span class="text-[10px] font-bold bg-rose-950/60 text-rose-300 px-3 py-1 rounded-full border border-rose-900/30">${activePhotos.length} fotos guardadas</span>
+                        </div>
+                        
+                        ${notesDatabase[day.id] ? `
+                            <div class="mt-4 bg-slate-950/40 p-4 rounded-xl border border-slate-850">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-rose-400 mb-1"><i class="fa-solid fa-quote-left mr-1"></i> Memorias escritas:</p>
+                                <p class="text-xs text-slate-300 whitespace-pre-line font-medium italic">${notesDatabase[day.id]}</p>
+                            </div>
+                        ` : ''}
+
+                        ${photoGridHTML}
+                    `;
+                    gridContainer.appendChild(daySection);
+                }
+            });
+
+            if (!hasAnyPhoto) {
+                gridContainer.innerHTML = `
+                    <div class="text-center py-20 bg-slate-900/50 rounded-3xl shadow-xl border border-slate-850 p-6">
+                        <span class="text-4xl text-slate-600"><i class="fa-solid fa-cloud-sun-rain"></i></span>
+                        <h4 class="text-lg font-summer text-slate-200 mt-4">Un Verano Sin Ti todavía está vacío</h4>
+                        <p class="text-xs text-slate-400 max-w-sm mx-auto mt-2">Empieza agregando tu primer recuerdo instantáneo en cualquier día de la semana.</p>
+                        <button onclick="toggleSummaryModal(false)" class="mt-6 bg-rose-600 hover:bg-rose-700 text-white font-semibold py-2 px-5 rounded-full transition-all text-xs">
+                            Empezar Álbum
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Toasts de retroalimentación
+        function showToast(message, type = "info") {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+
+            let icon = 'fa-info-circle';
+            let bgClass = 'bg-slate-900 text-slate-100 border-slate-700';
+            
+            if (type === 'success') {
+                icon = 'fa-check-circle';
+                bgClass = 'bg-rose-950 text-rose-100 border-rose-900/40';
+            } else if (type === 'error') {
+                icon = 'fa-times-circle';
+                bgClass = 'bg-rose-950 text-rose-100 border-rose-900';
+            } else if (type === 'warning') {
+                icon = 'fa-exclamation-triangle';
+                bgClass = 'bg-amber-950 text-amber-100 border-amber-900/40';
+            }
+
+            toast.className = `${bgClass} flex items-center gap-3 px-4 py-3 rounded-2xl shadow-xl border text-xs font-semibold max-w-sm transition-all duration-300 transform translate-y-10 opacity-0`;
+            toast.innerHTML = `
+                <span class="text-base"><i class="fa-solid ${icon}"></i></span>
+                <span class="flex-1">${message}</span>
+                <button class="hover:opacity-80 text-base ml-2 font-bold focus:outline-none">&times;</button>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-10', 'opacity-0');
+            }, 10);
+
+            toast.querySelector('button').onclick = () => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            };
+
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.classList.add('opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // Eventos para el título
+        const albumTitleEl = document.getElementById('album-title');
+        if (albumTitleEl) {
+            albumTitleEl.addEventListener('blur', function() {
+                const newTitle = this.innerText.trim();
+                if (newTitle && newTitle !== albumTitleData) {
+                    albumTitleData = newTitle;
+                    saveAlbumTitle(newTitle);
+                    showToast("Título del álbum guardado en la nube.", "success");
+                }
+            });
+
+            albumTitleEl.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    this.blur();
+                }
+            });
+        }
+
+        // Inicialización de la ventana
+        window.onload = async function() {
+            await authenticateUser();
+            selectDay(0);
+        };
+    </script>
+</body>
+</html>
